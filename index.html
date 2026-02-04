@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORE.OS | Ultimate Command Center</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-blue">
+
+    <div id="login-overlay" class="overlay">
+        <div class="login-card">
+            <div class="glitch-logo">CORE.OS</div>
+            <p>BIOMETRIC KEY REQUIRED</p>
+            <input type="password" id="pass-input" placeholder="ACCESS KEY (1234)">
+            <button onclick="attemptLogin()">INITIALIZE SYSTEM</button>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div class="container hidden" id="main-app">
+        <aside class="sidebar">
+            <div class="brand">CORE.OS</div>
+            <nav>
+                <li class="active">Terminal</li>
+                <li id="theme-toggle">🌓 Cycle System Theme</li>
+                <li onclick="logout()" class="logout-btn">Shutdown</li>
+            </nav>
+            
+            <div class="voice-module">
+                <div id="mic-status" class="status-indicator">Link Offline</div>
+                <button id="start-voice" class="btn-voice">VOICE UPLINK</button>
+            </div>
+
+            <div class="ticker-box">
+                <div id="news-ticker" class="ticker"></div>
+            </div>
+        </aside>
+
+        <main class="viewport">
+            <header>
+                <div class="info">
+                    <h1 id="greeting">System Ready</h1>
+                    <p id="date-display"></p>
+                </div>
+                <div id="clock">00:00:00</div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Environment</h3>
+                    <div id="weather-info" class="weather-display">Syncing...</div>
+                </div>
+
+                <div class="card">
+                    <h3>Operations</h3>
+                    <div class="prog-container">
+                        <div class="prog-text">Stability: <span id="progress-percent">0%</span></div>
+                        <div class="prog-bar-bg"><div id="progress-bar"></div></div>
+                    </div>
+                    <div class="input-row">
+                        <input type="text" id="taskInput" placeholder="New objective...">
+                        <button id="addBtn">DEPLOY</button>
+                    </div>
+                    <ul id="taskList"></ul>
+                    <button class="export-btn" onclick="exportData()">DOWNLOAD SYSTEM LOGS</button>
+                </div>
+
+                <div class="card wide">
+                    <h3>System Load Metrics</h3>
+                    <canvas id="mainAnalyticsChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="virtual-keyboard" class="keyboard-wrapper hidden">
+        <div class="keyboard-header" id="keyboard-handle">
+            <span>⠿ SECURE INPUT TERMINAL</span>
+            <button onclick="toggleKeyboard()" class="close-kb">×</button>
+        </div>
+        <div class="keyboard-keys" id="keyboard-keys"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
